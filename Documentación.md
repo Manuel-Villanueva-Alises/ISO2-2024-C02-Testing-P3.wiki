@@ -1,104 +1,85 @@
-Este documento describe las estrategias de diseño, implementación y validación de pruebas utilizadas para abordar tres problemas específicos en el desarrollo y validación de software. A continuación, se detalla el análisis realizado para cada problema.
+# 1. Pseudocódigo del Método Principal.
 
----
-# Problema 1: Validación de una Clase Persona
+![Captura](https://github.com/user-attachments/assets/ed54f950-10e9-4093-9d74-86bb5d406245)
 
-## Enunciado
-Se requiere implementar y probar una clase `Persona` que inicialice objetos con atributos válidos y permita realizar validaciones según las siguientes características:  
-- Determinar si la persona es mayor de edad.  
-- Verificar si la persona tiene nacionalidad europea.  
-- Comprobar si cumple los requisitos para matricularse en un doctorado, considerando una titulación de nivel máster o superior.  
-
-El programa debe incluir una interfaz de línea de comandos para interactuar con la clase y gestionar excepciones adecuadamente. Además, se debe evitar el acoplamiento entre la lógica de dominio y la interfaz de usuario.  
-
----
-
-## 1. Pseudocódigo del Método Principal.
-El pseudocódigo incluye la implementación de los métodos clave para validar los estados de una persona:  
-
-![Captura](https://github.com/user-attachments/assets/5dccdb3b-fb52-4461-bc16-9abca2b83946)
-
-## 2. Variables Identificadas.
+# 2. Variables Identificadas.
 Se identificaron las siguientes variables relevantes para las pruebas:
 
-- Edad (int): Rango relevante para verificar la mayoría de edad.
-- Nacionalidad (String): Determina si pertenece a un país europeo.
-- Titulación (Boolean): Máster: True/False. Superior a máster: True/False.
-- Certificado de inglés (Boolean).
-- Nombre y apellidos (String).
-- Correo electrónico (String).
-- Teléfono (String).
+- **estadoSalud** (boolean): Si el usuario cumple con los requisitos de salud para participar en 
+actividades
+- **temperatura** (float): Temperatura en grados Celsius
+- **humedad** (int): Humedad relativa en porcentaje.
+- **precipitaciones** (boolean): indica si hay lluvia o nieve.
+- **nublado** (boolean): indica si el clima está nublado
+- **aforoPermitido** (boolean): Si el lugar tiene espacio suficiente para las actividades
+- **restriccionesLocales** (boolean): Si hay restricciones locales como confinamiento
 
-## 3. Valores de Pruebas Identificados.
 
-![Captura](https://github.com/user-attachments/assets/a4185fc6-4fa3-45be-a774-48c6c25c0d6c)
+# 3. Valores de Pruebas Identificados.
 
-## 4. Cálculo del Número Máximo de Casos de Prueba
+![Captura](https://github.com/user-attachments/assets/7893875b-a5b5-4453-bd63-9449e045570f)
+
+# 4. Cálculo del Número Máximo de Casos de Prueba
 Se calcularon las combinaciones posibles usando diferentes estrategias:
 
 - **Each-use:**
+   - Para garantizar la cobertura de cada uso, tomamos el máximo número de valores que puede asumir una variable, de modo que combinemos todos los valores al menos una vez.
+   - **Resultado:** 12 casos de prueba
+     - En este caso, la variable con el mayor número de valores es **Temperatura**, por lo que se combinan todos sus valores en 12 casos de prueba.
+ - **Pairwise (Combinación por Pares):**
+   - En **Pairwise**, tomamos los dos máximos números de valores de dos variables y los multiplicamos para determinar el número de casos de prueba.
+   - **Resultado:** 12 * 8 = 96 casos de prueba
+     - Este enfoque cubre todas las combinaciones posibles de pares de valores entre las variables, probando interacciones entre ellas.
 
-Se garantiza que cada valor sea probado al menos una vez.
-Fórmula: Número máximo de valores de una variable.
-Resultado: **9 casos** (variable con más valores: Edad).
-
-- **Pairwise:**
-
-Se generan combinaciones entre pares de variables.
-Fórmula: Producto de las dos variables con más valores.
-Resultado: 9 * 7 = **63 casos.**
-
-- **N-wise:**
-
-Se generan todas las combinaciones posibles de valores.
-Fórmula: Producto de los valores de todas las variables.
-Resultado: 3 * 3 * 3 * 3 * 9 * 7 * 3 * 3 * 4 = **183,707 casos.**
-
-## 5. Conjunto de Casos de Prueba para Each-Use.
-
-![Captura](https://github.com/user-attachments/assets/676c2867-fe58-4584-b922-48ba061f595c)
-
-## 6. Conjunto de Casos de Prueba para Pairwise.
-
-![Captura](https://github.com/user-attachments/assets/a7a796d8-f48c-4962-91e2-4e286e56996f)
-
-## 7. Conjunto de Casos de Prueba para Cobertura de Decisiones
-
-![Captura](https://github.com/user-attachments/assets/03deacb0-52c5-45aa-bb2a-ad7ecf2bee01)
-
-## 8. Conjunto de Casos de Prueba para Cobertura MC/DC
-
-La cobertura MC/DC (Modified Condition/Decision Coverage) asegura que cada condición individual en una decisión afecte el resultado de la misma, considerando una combinación mínima de casos. A continuación, se detallan los casos necesarios para cumplir con MC/DC.
-
----
-
-![Captura](https://github.com/user-attachments/assets/c6e5d4cf-4495-42ba-b3c5-f45201fd047e)
-![Captura](https://github.com/user-attachments/assets/352a8bb3-f7fa-470d-8c56-1d7017e939ad)
+- **N-wise (Combinación N-veces):**
+   - En **N-wise**, se considera la multiplicación de los números totales de valores de cada variable para obtener el número máximo de casos de prueba.
+   - **Resultado:** 3 * 12 * 8 * 3 * 3 * 3 * 3 = 23,328 casos de prueba
+     - Este método genera el mayor número de combinaciones, cubriendo todas las posibles interacciones entre las variables, lo que da lugar a una gran cantidad de casos de prueba.
 
 
-## 9. Análisis de Cobertura Alcanzada.
+# 5. Conjunto de Casos de Prueba para Each-Use.
 
-- Combinatoria total **(N-wise)**:
+![Captura](https://github.com/user-attachments/assets/66957ba6-d1a4-408d-977f-5f2510bd6002)
 
-Cobertura completa que prueba todas las combinaciones posibles (183,707 casos).
+# 6. Conjunto de Casos de Prueba para Pairwise.
 
-Ventaja: Detecta cualquier defecto relacionado con múltiples interacciones.
+![Captura](https://github.com/user-attachments/assets/8017aea0-6fc5-4ae2-a46c-d4252c7bee17)
 
-Desventaja: Coste y tiempo de ejecución elevado.
+# 7. Conjunto de Casos de Prueba para Cobertura de Decisiones
 
-- **Each-use:**
+![Captura](https://github.com/user-attachments/assets/c6b0a0f3-1a9a-45eb-b9e2-829977a4a97a)
+![Captura](https://github.com/user-attachments/assets/2e84055f-b763-4917-832b-761c268ff8d3)
+![Captura](https://github.com/user-attachments/assets/031435be-1eb8-41ab-8ba3-1b5ad7d877a3)
+![Captura](https://github.com/user-attachments/assets/cc11544f-f87a-4875-81db-4e08be008611)
+![Captura](https://github.com/user-attachments/assets/fee355f7-6203-4748-80ae-08991450b216)
+![Captura](https://github.com/user-attachments/assets/82fd70a5-24df-49c1-a9f7-3cf03f97514d)
+![Captura](https://github.com/user-attachments/assets/9f416dfc-c3bd-497b-ae36-a461c5366827)
+![Captura](https://github.com/user-attachments/assets/dffc1c35-cb37-483a-a399-5620fed40f2a)
 
-Cobertura básica que asegura que cada valor sea probado al menos una vez (9 casos).
 
-Ventaja: Bajo coste y ejecución rápida.
+# 8. Conjunto de Casos de Prueba para Cobertura MC/DC
 
-Desventaja: No cubre interacciones entre variables.
+![Captura](https://github.com/user-attachments/assets/0ec0c3a5-28b3-4f64-8253-8062cf0b2f1e)
+![Captura](https://github.com/user-attachments/assets/999a9596-d82b-4154-9aa9-cd96e5220623)
 
-- **Pairwise:**
 
-Cobertura moderada que asegura la prueba de combinaciones entre pares de variables (63 casos).
+# 9. Análisis de Cobertura Alcanzada.
 
-Ventaja: Buen equilibrio entre coste y detección de errores.
+ - **Combinatoria total (N-wise = 23,328 casos):**
+   - El enfoque **N-wise** cubre todas las combinaciones posibles de los valores de las variables.
+   - **Cobertura alcanzada:** Completa
+     - Este método asegura que todas las interacciones posibles entre las variables sean probadas, lo que permite detectar errores derivados de combinaciones complejas de múltiples variables.
+     - Aunque la cobertura es total, el número elevado de casos de prueba (23,328) puede hacer que las pruebas sean muy costosas y llevar mucho tiempo.
 
-Desventaja: No detecta errores complejos con más de dos variables involucradas.
+- **Each-use = 12 casos:**
+   - En el enfoque **Each-use**, se seleccionan un conjunto reducido de pruebas donde cada valor de cada variable se utiliza al menos una vez.
+   - **Cobertura alcanzada:** Parcial
+     - Asegura que todas las clases de equivalencia y límites individuales sean probadas, pero no contempla combinaciones entre valores de diferentes variables. 
+     - La cobertura es limitada, pero optimiza la cantidad de pruebas necesarias, lo que lo convierte en un enfoque más eficiente en cuanto a tiempo y recursos.
+
+- **Pairwise = 96 casos:**
+   - El enfoque **Pairwise** genera combinaciones de pares de valores entre las variables, asegurando que cada par de valores se pruebe al menos una vez.
+   - **Cobertura alcanzada:** Moderada
+     - Detecta errores derivados de interacciones entre dos variables, pero no cubre interacciones más complejas que involucran tres o más variables.
+     - Ofrece una cobertura intermedia entre **Each-use** y **N-wise**, siendo más eficaz que **Each-use** en términos de interacciones, pero menos exhaustivo que **N-wise**.
 
